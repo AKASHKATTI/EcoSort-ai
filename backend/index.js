@@ -5,6 +5,10 @@ const cors = require("cors");
 
 const connectDB = require("./config/db");
 const authRoutes = require("./routes/auth.route");
+const wasteRoutes = require("./routes/waste.route");
+const dashboardRoutes = require("./routes/dashboard.route");
+const historyRoutes = require("./routes/history.route");
+
 
 const app = express();
 
@@ -20,6 +24,10 @@ app.use(express.urlencoded({ extended: true }));
 
 // Routes
 app.use("/api/auth", authRoutes);
+app.use("/api/waste", wasteRoutes);
+app.use("/api/dashboard", dashboardRoutes);
+app.use("/api/history", historyRoutes);
+
 
 // console.log(process.env.JWT_SECRET);
 
